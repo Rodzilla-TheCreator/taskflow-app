@@ -200,6 +200,47 @@ Other levers, ranked:
    boundary layer for the updraft to lift — real literature exists,
    limited by how much space charge air holds before self-repulsion.
 
+### 1.9 Sizing: nameplate, land area, and what actually binds
+
+Reference case x = 10 km, D = 120 m, 7 rings, rotor floors 5, 3, 2, 1, 1, 1, 1.
+Land area is fixed by x alone: π x² = **314 km²**. Rotor specific rating
+taken as 354 W/m² of swept area (4.0 MW on a 120 m rotor); capacity
+factor 0.40.
+
+| density | ring counts | towers | rotors | nameplate | avg at CF 0.40 | W/m² | arc spacing |
+|---|---|---|---|---|---|---|---|
+| +3 | 21 13 8 5 3 2 1 | 53 | 171 | 685 MW | 274 MW | 0.87 | 25 D |
+| +4 | 34 21 13 8 5 3 2 | 86 | 277 | 1109 MW | 444 MW | 1.41 | 15 D |
+| +6 | 89 55 34 21 13 8 5 | 225 | 725 | 2903 MW | 1161 MW | 3.70 | 5.9 D |
+
+The 1–2 W/m² entrainment ceiling of section 2 sets the answer, and it
+lands between +3 and +4. Density +6 — the density you would pick if you
+were reading the 3–5D lateral guardrail as a *target* — overshoots the
+ceiling by 2–4×. Those 725 rotors cannot be fed; nameplate rises, output
+does not, and the effective capacity factor collapses to 0.11–0.22.
+
+Three consequences:
+
+1. **Density +4 is the ceiling-matched design.** 86 towers, 277 rotors,
+   ~1.1 GW nameplate, ~440 MW realistic average, 314 km², 1.41 W/m².
+   Density +3 leaves ~40% of the entrainment budget unused.
+2. **The 3–5D guardrail is a floor, not a target.** At the sizes that
+   respect the ceiling, arc spacing sits at 15–25 D and the guardrail is
+   never the active constraint. It only binds if x is shrunk toward
+   ~2 km, where the ring-count ceiling k_max = log_φ(0.382x/D) has
+   already dropped to ~4 rings anyway.
+3. **The two ceilings are not independent.** k_max permits 7 rings at
+   x = 10 km and the entrainment ceiling permits ~280 rotors there; both
+   are satisfied at density +4, and there is no (x, D, density) that
+   satisfies k_max = 7 while beating ~2 W/m². More rings is a geometry
+   result; more power is not.
+
+For scale against the other half of the plant: at a few hundred kWh
+recoverable per strike, ~440 MW of wind average is worth roughly 1,500
+strikes an hour, continuously. Even at Catatumbo's 28 flashes/minute the
+lightning side contributes on the order of a percent of the wind side.
+The honest line stands — the turbines are the power plant.
+
 ---
 
 ## 2. Hard ceilings (do not let anyone hand-wave these)
@@ -240,7 +281,9 @@ Other levers, ranked:
 2. Where exactly the rim/center zone boundary falls in the split-zone bowl.
 3. Whether recirculating spray-tower charge accumulation survives contact
    with real charge-leakage rates.
-4. Nameplate capacity and land area at a given (x, D, density).
+4. ~~Nameplate capacity and land area at a given (x, D, density).~~
+   Answered in 1.9 — manager arithmetic, pending beto's check of the
+   354 W/m² specific rating and the CF 0.40 assumption.
 5. Where the grid actually exports to.
 6. Structural design of a multi-floor tower at the outer ring height.
 
